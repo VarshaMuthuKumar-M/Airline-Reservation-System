@@ -1,0 +1,102 @@
+class Flight:
+    def __init__(self, flight_no, source, destination, seats, price):
+        self.flight_no = flight_no
+        self.source = source
+        self.destination = destination
+        self.seats = seats
+        self.price = price
+
+
+class AirlineReservationSystem:
+    def __init__(self):
+        self.flights = {}
+        self.bookings = []
+
+    def add_flights(self):
+        self.flights["AI101"] = Flight("AI101", "Delhi", "Mumbai", 5, 4500)
+        self.flights["AI202"] = Flight("AI202", "Chennai", "Bangalore", 6, 3000)
+        self.flights["AI303"] = Flight("AI303", "Hyderabad", "Delhi", 4, 5500)
+
+    def view_flights(self):
+        print("\nAvailable Flights")
+        print("Flight | From | To | Seats | Price")
+        print("-" * 40)
+        for f in self.flights.values():
+            print(f"{f.flight_no} | {f.source} | {f.destination} | {f.seats} | ₹{f.price}")
+
+    def book_ticket(self):
+        flight_no = input("\nEnter Flight Number: ")
+        if flight_no not in self.flights:
+            print("Invalid Flight Number")
+            return
+
+        flight = self.flights[flight_no]
+        if flight.seats <= 0:
+            print("No seats available")
+            return
+
+        name = input("Enter Passenger Name: ")
+        flight.seats -= 1
+
+        booking = {
+            "flight_no": flight_no,
+            "name": name,
+            "source": flight.source,
+            "destination": flight.destination,
+            "price": flight.price
+        }
+
+        self.bookings.append(booking)
+        print("Ticket booked successfully!")
+
+    def view_bookings(self):
+        if not self.bookings:
+            print("\nNo bookings found")
+            return
+
+        print("\nBookings List")
+        print("Name | Flight | From | To | Price")
+        print("-" * 40)
+        for b in self.bookings:
+            print(f"{b['name']} | {b['flight_no']} | {b['source']} | {b['destination']} | ₹{b['price']}")
+
+    def cancel_ticket(self):
+        name = input("\nEnter Passenger Name to Cancel: ")
+        for b in self.bookings:
+            if b["name"] == name:
+                flight_no = b["flight_no"]
+                self.flights[flight_no].seats += 1
+                self.bookings.remove(b)
+                print("Ticket cancelled successfully")
+                return
+        print("Booking not found")
+
+    def menu(self):
+        self.add_flights()
+        while True:
+            print("\n===== Airline Reservation System =====")
+            print("1. View Flights")
+            print("2. Book Ticket")
+            print("3. View Bookings")
+            print("4. Cancel Ticket")
+            print("5. Exit")
+
+            choice = input("Enter choice: ")
+
+            if choice == "1":
+                self.view_flights()
+            elif choice == "2":
+                self.book_ticket()
+            elif choice == "3":
+                self.view_bookings()
+            elif choice == "4":
+                self.cancel_ticket()
+            elif choice == "5":
+                print("Thank you for using the system")
+                break
+            else:
+                print("Invalid choice")
+
+
+system = AirlineReservationSystem()
+system.menu()
